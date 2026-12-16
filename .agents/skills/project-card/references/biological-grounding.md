@@ -53,8 +53,11 @@ Never write an ID from memory.
 ## Link form
 
 - Write `[label (PREFIX:id)](url)` inline in the cell; keep it to one sentence or clause per cell.
-- OBO ontologies (MONDO, CL, UBERON, NCBITaxon, ChEBI, OBI): `http://purl.obolibrary.org/obo/<PREFIX>_<id>`.
-- HP, GO and BAO PURLs often return 403 or 404 to curl: link the OLS class page instead, `https://www.ebi.ac.uk/ols4/ontologies/<ont>/classes?obo_id=<PREFIX>:<id>`, after it returns 200.
+- Do not link `purl.obolibrary.org` or OLS pages in the card.
+  The PURLs redirect to OLS, and OLS has outages (HTTP 500 on every page) that break every link at once; HP, GO and BAO PURLs also return 403 or 404.
+  Link Ontobee instead: `https://ontobee.org/ontology/<PREFIX>?iri=http://purl.obolibrary.org/obo/<PREFIX>_<id>`.
+  Ontobee returns 200 for unknown IDs too, so check that the page body contains the expected label.
+  Use OLS only for lookups while writing, and re-run the link check on the finished card.
 - Vendor product pages often return 403 to scripts (bot blocking) even when valid: prefer a datasheet PDF that returns 200, and tell the user which links could not be checked.
 
 ## Checking the card
