@@ -1,13 +1,13 @@
 ---
 name: project-card
 description: Use when filling out or refreshing a project's PROJECT_CARD.md. Know where to find design, patient, cell type, stain, and imaging facts.
-version: 0.1.0
+version: 0.2.0
 author: Dave Bunten (d33bs), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [project-card, documentation, metadata, high-content-imaging]
+    tags: [project-card, documentation, metadata, high-content-imaging, ontology]
     related_skills: []
 ---
 
@@ -40,20 +40,35 @@ project's repo and data, not by guessing or leaving placeholders.
    already exists in one of the sources in the table below. Only ask the
    user for a field once you've actually looked and it's genuinely missing
    (e.g. an IRB approval number not recorded in any repo file).
-1. Record the source for each non-obvious fact as an inline markdown
-   comment next to the field (e.g. `<!-- from configs/plate_map.csv -->`)
-   so a future reader can verify it without re-deriving it.
-1. Never leave a field blank without an explanation — write
-   "N/A — \<reason>" per the template's own instruction instead of
-   deleting the row or section.
+1. Keep the card public-safe and outline-only: it states the project, not
+   where the facts came from. Do not write inline source comments, message
+   dates, ticket numbers, email addresses or "per the email" phrasing into
+   it; name the source of each fact in your report to the user instead
+   (see Content rules).
+1. For a field that does not apply, write "N/A" with a one-line reason per
+   the template. For a field that applies but has no source yet, write plain
+   `TBD`; do not delete the row or section, and do not add commentary about
+   who to ask.
+1. If the project's image share is mounted, read the acquisition metadata
+   (see [Phenix / Harmony metadata](references/phenix-harmony-metadata.md))
+   and treat it as the authority for the Assay, Imaging and Data sections.
+   Read metadata files only — never walk 100K+ image files over a network
+   share. Where a protocol or proposal setting disagrees with the files,
+   the files win in the card and the disagreement becomes an open question.
+1. Ground every named biological and material entity with a verified link
+   (see [Biological grounding](references/biological-grounding.md)).
+1. If plates were acquired, extract the platemap from the acquisition
+   metadata rather than inferring it (see
+   [Platemaps](references/platemap-and-cytodxrx.md)).
 1. After filling in every section, append a Changelog row recording what
    was filled in or updated and the date.
 1. Run the target repo's own markdown gate before handing back changes —
    check its `.pre-commit-config.yaml` first; don't assume it matches this
    playbooks repo's gate (mdformat-gfm + mdformat-frontmatter + codespell).
 1. Report which sections you filled from evidence, which you left as
-   "N/A", and which still need the user's input — don't claim the card is
-   complete if any field is a guess.
+   "N/A" or `TBD`, which still need the user's input, any contradictions
+   between sources, and which follow-ups below are still open — don't claim
+   the card is complete if any field is a guess.
 
 ## Where to look for each field
 
@@ -75,6 +90,83 @@ These patterns were confirmed against real WayScience project repos (e.g.
 `nf1_schwann_cell_painting_data`, `NF1_3D_organoid_profiling_pipeline`) —
 when in doubt, check how a similar published project in the org described
 the same field rather than inventing a new shape for it.
+
+## Card structure beyond the template
+
+Sections 1-8 describe the whole project in its broader outlook: aims, planned
+design, groups, assay, acquisition protocol, storage layout. Add these after
+the Changelog so the template's numbering and links stay stable:
+
+- **Dataset section** (`## 9. <Dataset name>`, e.g. a pilot, with Design and
+  samples, Data, Open questions and a task list). Dataset-specific facts go
+  here: counts, conditions tested, plate layout and figure, platemap files,
+  file counts and sizes, plate-to-folder table. Add one section per dataset
+  (pilot, production) as they arrive. In sections 1-8 say what is selected
+  or planned and point to the dataset section instead of writing "this
+  pilot" or "this run".
+- **Open questions** (`## 10. Open questions`, grouped e.g. Imaging,
+  Experimental design, Data and governance). Each states what is unknown
+  or inconsistent and why it matters ("Matters for:"), with no names or
+  emails. When answered, put the answer in the section it belongs to and
+  delete the question; keep no "Resolved" list. Link a card `TBD` to its
+  question and remove the link when the question is deleted. Typical
+  sources: acquired data that differs from what was requested, near-duplicate
+  channels, metadata vs protocol mismatches, unrandomized plate layouts,
+  missing control wells, and governance items (classification, IRB, DUA,
+  canonical data copy).
+- **Task list** (plain `- [x]` / `- [ ]` items, only tasks the user names).
+
+## Content rules
+
+- Public-safe and outline-only. Never write "per the email", message dates,
+  ticket numbers, or comments citing who said what.
+- No specific cases: no patient, sample or donor IDs and no email addresses
+  in the card. When the user confirms the data are de-identified, sample IDs
+  may go in a metadata file (e.g. `metadata/<dataset>/platemap.csv`) that
+  the card points to.
+- Server and share paths stay out by default. Include them (Windows and
+  macOS forms, plus a plate-to-folder table) only when the user asks, taken
+  from the live mount rather than a ticket's string, which is often mangled.
+- No funding amounts or award terms; name the funder only.
+- People are listed by role with real names, not handles. The person
+  running the agent may appear as analyst and changelog author, but never as
+  the source of facts.
+- When sources disagree, pick the later or more specific version and raise
+  the discrepancy in chat or as an open question, not as a card fact.
+- Follow the target repo's markdown conventions (e.g. one sentence per line
+  if its authors use that).
+
+## Suggest follow-ups
+
+After drafting, check each item and offer the ones that are missing; do not
+add them unasked.
+
+- **Platemap.** If plates were acquired and the card has no platemap file or
+  layout figure, offer to extract the platemap, check it against CytoDxRx,
+  and add a layout figure with the code that makes it. If a platemap exists,
+  offer a check of what its layout allows: replicate independence, position
+  confounding, controls.
+- **Data directory listing.** If the Data section only says where the data
+  live, offer a short tree of the top-level folders with one line on what
+  each holds, plus a plate-to-folder table. Read folder names and small
+  metadata files only. Suggest where derived tables belong (`metadata/<dataset>/`,
+  a `data/` folder for small derived tables; images and profiles stay on
+  shared storage).
+- **Personnel.** If Contacts has gaps or reads as a flat list, offer a
+  roster of roles and names: PI, project lead, co-investigators, analysts,
+  sample and wet-lab contributors, imaging core. No emails, handles or
+  affiliations. Flag missing roles (no project lead, no data owner) as
+  `TBD`.
+
+## References
+
+- [Biological grounding](references/biological-grounding.md): which
+  ontology or registry to link for each card field, how to look terms up
+  and verify links.
+- [Phenix / Harmony metadata](references/phenix-harmony-metadata.md): where
+  acquisition facts live on a mounted Opera Phenix share.
+- [Platemaps](references/platemap-and-cytodxrx.md): extracting platemaps,
+  placing files, and checking CytoDxRx readiness.
 
 ## Pitfalls
 
@@ -98,10 +190,17 @@ the same field rather than inventing a new shape for it.
   into one answer per field — call out each wave distinctly, the same way
   the source project's own README does.
 - Don't fabricate patient counts, IRB numbers, or demographics — if the
-  repo and reachable data don't state it, leave the field as
-  "N/A — not found in repo/data; ask \<role>" and flag it in your report.
+  repo and reachable data don't state it, leave the field as `TBD` and flag
+  it in your report.
 - Don't guess data classification either — if no DUA/IRB/visibility signal
-  settles it, ask the PI/project lead rather than defaulting to "open".
+  settles it, leave it `TBD`, treat the data as not open, and ask the
+  PI/project lead rather than defaulting to "open".
+- Don't copy planned numbers (wells, channels, z-planes, exposure) into the
+  card once the acquired data is reachable; write what the files contain,
+  and do not list a channel, z-plane count or modality the metadata does not
+  show.
+- Don't name the user's fork as the related repository; use the org repo
+  even when `origin` is the fork.
 - A stale card is worse than a missing one only if nobody notices it's
   stale — always add the Changelog row so readers can see when a field
   was last verified.
@@ -110,8 +209,13 @@ the same field rather than inventing a new shape for it.
 
 ## Verification
 
-- Every filled field traces to a cited source (file path, command output,
-  or explicit "user-provided") — nothing is a guess.
+- Every filled field traces to a source you can name in your report (file
+  path, command output, or explicit "user-provided") — nothing is a guess,
+  and the card itself cites no sources.
+- Every named disease, phenotype, process, cell type, tissue, species,
+  stain, instrument, plate and kit has a verified link or a short `TBD`.
+- A grep of the card for emails, ticket numbers, message dates, sample IDs
+  and "per the email" phrasing returns nothing.
 - Every section of the template is present in the output card, with
   "N/A — reason" for inapplicable ones, never a deleted section.
 - Data classification is set, and if it's not "open", no direct patient
