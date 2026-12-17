@@ -22,7 +22,7 @@ project's repo and data, not by guessing or leaving placeholders.
 
 - A new project repo needs its first `PROJECT_CARD.md`.
 - An existing `PROJECT_CARD.md` is stale (data moved, design changed, new
-  collaborators) and needs a refresh plus a changelog entry.
+  collaborators) and needs a refresh (plus a changelog entry if the card keeps one).
 - Someone asks to "fill out the project card" or "write a project card"
   for a project.
 
@@ -60,8 +60,9 @@ project's repo and data, not by guessing or leaving placeholders.
 1. If plates were acquired, extract the platemap from the acquisition
    metadata rather than inferring it (see
    [Platemaps](references/platemap-and-cytodxrx.md)).
-1. After filling in every section, append a Changelog row recording what
-   was filled in or updated and the date.
+1. If the card keeps a Changelog (it is optional), append a row recording
+   what was filled in or updated and the date. Do not add a Changelog the
+   user has removed.
 1. Run the target repo's own markdown gate before handing back changes —
    check its `.pre-commit-config.yaml` first; don't assume it matches this
    playbooks repo's gate (mdformat-gfm + mdformat-frontmatter + codespell).
@@ -93,21 +94,26 @@ the same field rather than inventing a new shape for it.
 
 ## Card structure beyond the template
 
-Sections 1-8 describe the whole project in its broader outlook: aims, planned
+Sections 1-7 describe the whole project in its broader outlook: aims, planned
 design, groups, assay, acquisition protocol, storage layout. Add these after
-the Changelog so the template's numbering and links stay stable:
+the last template section (the Changelog, when the card keeps one) so the
+template's numbering and links stay stable, numbering them with the next free
+section numbers:
 
-- **Dataset section** (`## 9. <Dataset name>`, e.g. a pilot, with Design and
+- **Dataset section** (`## <N>. <Dataset name>`, e.g. a pilot, with Design and
   samples, Data, Open questions and a task list). Dataset-specific facts go
   here: counts, conditions tested, plate layout and figure, platemap files,
   file counts and sizes, plate-to-folder table. Add one section per dataset
-  (pilot, production) as they arrive. In sections 1-8 say what is selected
+  (pilot, production) as they arrive. In sections 1-7 say what is selected
   or planned and point to the dataset section instead of writing "this
   pilot" or "this run".
-- **Open questions** (`## 10. Open questions`, grouped e.g. Imaging,
+- **Open questions** (`## <N+1>. Open questions`, grouped e.g. Imaging,
   Experimental design, Data and governance). Each states what is unknown
-  or inconsistent and why it matters ("Matters for:"), with no names or
-  emails. When answered, put the answer in the section it belongs to and
+  or inconsistent and why it matters ("Matters for:"), then a "Priority:"
+  line (High blocks the analysis or the screen design, Medium changes how
+  results are read, Low is housekeeping) and a "Best asked of:" line naming
+  a role or group, never a person or email. Order questions by priority
+  within each group. When answered, put the answer in the section it belongs to and
   delete the question; keep no "Resolved" list. Link a card `TBD` to its
   question and remove the link when the question is deleted. Typical
   sources: acquired data that differs from what was requested, near-duplicate
@@ -129,8 +135,8 @@ the Changelog so the template's numbering and links stay stable:
   from the live mount rather than a ticket's string, which is often mangled.
 - No funding amounts or award terms; name the funder only.
 - People are listed by role with real names, not handles. The person
-  running the agent may appear as analyst and changelog author, but never as
-  the source of facts.
+  running the agent may appear as analyst (and as changelog author, if the card
+  keeps a changelog), but never as the source of facts.
 - When sources disagree, pick the later or more specific version and raise
   the discrepancy in chat or as an open question, not as a card fact.
 - Follow the target repo's markdown conventions (e.g. one sentence per line
@@ -202,8 +208,8 @@ add them unasked.
 - Don't name the user's fork as the related repository; use the org repo
   even when `origin` is the fork.
 - A stale card is worse than a missing one only if nobody notices it's
-  stale — always add the Changelog row so readers can see when a field
-  was last verified.
+  stale — if the card keeps a Changelog, always add a row so readers can see
+  when a field was last verified.
 - Match the target repo's own markdown formatting gate before finishing;
   don't assume it's the same as this playbooks repo's.
 
@@ -222,4 +228,5 @@ add them unasked.
   identifiers appear anywhere else in the card.
 - The target repo's own lint/pre-commit passes on the new/edited
   `PROJECT_CARD.md`.
-- The Changelog has a new row dated today describing what changed.
+- If the card keeps a Changelog, it has a new row dated today describing
+  what changed.

@@ -17,9 +17,9 @@ Skip it only for small, short-lived exploratory work that will not become its ow
 ## 2. How to use it
 
 1. Copy the template at [`templates/project_card_template.md`](templates/project_card_template.md) into the root of the project repository as `PROJECT_CARD.md`.
-1. Fill in every section. If a section does not apply, write "N/A" with a one-line reason rather than deleting it — this keeps the same sections present across every project, so readers can rely on their existence.
+1. Fill in every section from 1 to 7. If a section does not apply, write "N/A" with a one-line reason rather than deleting it — this keeps the same sections present across every project, so readers can rely on their existence. The Changelog (section 8) is optional.
 1. Link `PROJECT_CARD.md` from the project's `README.md`.
-1. Keep it up to date: update the card (and its changelog section) whenever the design, data location, or status changes meaningfully, not just at project kickoff.
+1. Keep it up to date: update the card (and its changelog section, if it has one) whenever the design, data location, or status changes meaningfully, not just at project kickoff.
 
 ## 3. What's always included
 
@@ -34,7 +34,7 @@ Regardless of project specifics, every project card answers the same questions:
 | Imaging             | What microscope, image format, bit depth, and dimensions produced the images?                    |
 | Data                | Where do the raw and processed data live, and who/what can access them?                          |
 | Contacts            | Who is the PI, project lead, and who else is involved?                                           |
-| Changelog           | What has materially changed about the project, and when?                                         |
+| Changelog           | (Optional) What has materially changed about the project, and when?                              |
 
 See the [template](templates/project_card_template.md) for the full field-by-field layout, including examples (e.g. Cell Painting channel naming) for the assay and imaging sections.
 

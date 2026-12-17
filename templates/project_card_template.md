@@ -2,7 +2,8 @@
 PROJECT CARD TEMPLATE
 Copy this file into the root of a project repository as PROJECT_CARD.md and fill it in.
 See ../project_card.md for guidance on what belongs in each section.
-Keep every section; write "N/A" with a one-line reason rather than deleting a section that doesn't apply.
+Keep every section from 1 to 7; write "N/A" with a one-line reason rather than deleting a section that doesn't apply.
+Section 8 (Changelog) is optional: delete it when the repository history is enough.
 -->
 
 # \<Project Name> — Project Card
@@ -16,7 +17,7 @@ Keep every section; write "N/A" with a one-line reason rather than deleting a se
 | Project name         |                                                   |
 | Status               | planning / pilot / full-run / complete / archived |
 | Data classification  | open / confidential / highly confidential / HIPAA |
-| Owner(s)             |                                                   |
+| PI                   |                                                   |
 | Related repositories |                                                   |
 | Related publications |                                                   |
 | Last updated         | YYYY-MM-DD                                        |
@@ -134,14 +135,14 @@ If more than one microscope or acquisition format was used (e.g. different instr
 
 ## 7. Contacts & provenance
 
-| Role                   | Name |
-| ---------------------- | ---- |
-| PI                     |      |
-| Project lead           |      |
-| Data analyst(s)        |      |
-| External collaborators |      |
+| Role                | Name |
+| ------------------- | ---- |
+| PI                  |      |
+| Project lead        |      |
+| Data analyst(s)     |      |
+| Other collaborators |      |
 
-## 8. Changelog
+## 8. Changelog (optional)
 
 | Date | Change | By  |
 | ---- | ------ | --- |
