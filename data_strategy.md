@@ -186,7 +186,7 @@ Include the following in the request:
 - who gets access (emails + any distinction for read vs write)
 - speedtype (the CU billing code used to charge the storage costs)
 
-As long as the storage use is semi-related to DBMI, the request can be routed through DBMI; SoM ISS (School of Medicine IT Support Services) can escalate to other IT departments if needed.
+As long as the storage use is semi-related to DBMI, the request can be routed through DBMI; IT Support Services within the School of Medicine can escalate to other IT departments if needed.
 
 Use the following template for the request:
 
