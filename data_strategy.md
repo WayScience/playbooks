@@ -185,7 +185,7 @@ Include the following in the request:
 - name of the shared directory
 - who gets access (emails + any distinction for read vs write)
 
-Note: DBMI IT may ask for a speedtype (the CU billing code used to charge the storage costs) when processing the request; leave it out of the initial request until asked.
+Note: DBMI IT may ask for a speedtype (the CU billing code used to charge the storage costs) when processing the request.
 
 As long as the storage use is semi-related to DBMI, the request can be routed through DBMI; IT Support Services within the School of Medicine can escalate to other IT departments if needed.
 
