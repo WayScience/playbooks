@@ -152,6 +152,9 @@ flowchart LR
 
 ## Using Isilon
 
+Isilon is the CU Anschutz campus network storage system: Dell PowerScale storage (originally built by Isilon, hence the common name), a scale-out network-attached storage (NAS) cluster that hosts shared folders ("shares") accessible over SMB mounts, and optionally via an S3-like object storage API.
+It is billed per GB per month (see rates in Table 1).
+
 Leveraging Isilon involves the use of a computer system with access to the campus or virtual private network (VPN).
 Isilon can be used through a filesystem mount or through the S3-like API.
 The S3-like API requires you to email IT support at: ucd-oit-helpdesk@cuanschutz.edu
@@ -170,6 +173,35 @@ Please feel free to use the following script to automatically help setup your mo
 
 ```shell
 curl https://raw.githubusercontent.com/WayScience/playbooks/refs/heads/main/internal/mount_bandicoot.sh | sh
+```
+
+### Getting a shared directory on Isilon
+
+New Isilon shared directories (shares) are requested by opening a ticket with DBMI IT support: dbmi@medschool.zendesk.com.
+Note: "DBMI" here is the CU Department of Biomedical Informatics IT ticket queue, not the lab's own CU-DBMI GitHub organization.
+
+Include the following in the request:
+
+- name of the shared directory
+- who gets access (emails + any distinction for read vs write)
+
+Note: DBMI IT may ask for a speedtype (the CU billing code used to charge the storage costs) when processing the request.
+
+As long as the storage use is semi-related to DBMI, the request can be routed through DBMI; IT Support Services within the School of Medicine can escalate to other IT departments if needed.
+
+Use the following template for the request:
+
+```markdown
+Subject: Request for Isilon shared directory
+
+Request to: dbmi@medschool.zendesk.com
+
+Name of shared directory: <shared directory name>
+
+Access:
+
+- <email address> - read
+- <email address> - read and write
 ```
 
 ## Using PetaLibrary
